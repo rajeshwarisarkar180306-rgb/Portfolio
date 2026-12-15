@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictive Maintenance System | Rajeshwari</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --card-bg: #111620;
+      --sub-bg: #0d121b;
+      --border-color: #1e293b;
+      --neon-green: #22c55e;
+      --badge-blue: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(#1e293b 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      font-family: 'Courier New', Courier, monospace;
+      line-height: 1.7;
+    }
+
+    /* Header matching your portfolio */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(11, 14, 20, 0.92);
+    }
+
+    .logo {
+      color: var(--neon-green);
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--neon-green);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--neon-green);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h2.main-heading {
+      font-size: 1.5rem;
+      color: var(--neon-green);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      margin-bottom: 1.25rem;
+    }
+
+    h3.sub-heading {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin: 1.4rem 0 0.75rem;
+    }
+
+    h4.minor-heading {
+      font-size: 1rem;
+      color: #93c5fd;
+      margin-bottom: 0.5rem;
+    }
+
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+
+    ul {
+      padding-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    a.inline-link {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    /* Two-column & three-column layouts */
+    
+
+    .panel {
+      background: var(--sub-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .img-slot {
+      margin-bottom: 1rem;
+    }
+
+    .img-slot img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      display: block;
+    }
+
+    /* Tables */
+    .two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.two-col > *,
+.three-col > *,
+.panel,
+.sub-panel {
+  min-width: 0;
+}
+
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+}
+
+th, td {
+  border: 1px solid var(--border-color);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .two-col,
+  .three-col {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 5%;
+  }
+
+  nav a {
+    margin: 0 0.6rem;
+  }
+}
+
+    th {
+      background: #172554;
+      color: #e2e8f0;
+    }
+
+    td {
+      color: #cbd5e1;
+    }
+
+    pre {
+      background: var(--sub-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin: 1rem 0;
+    }
+
+    .formula-box {
+      background: var(--sub-bg);
+      border-left: 3px solid var(--neon-green);
+      padding: 0.8rem 1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .bottom-action {
+      text-align: center;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #60a5fa;
+      color: #0b0e14;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background-color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Rajeshwari</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="projects.html" class="back-link">&larr; Back to Projects</a>
+    <h1 class="page-title"><u>Predictive Maintenance System</u></h1>
+
+    <!-- Project Overview -->
+    <section class="section-card">
+      <div class="two-col">
+        <div class="img-slot">
+          <img src="predictive-maintenance system.png.png" alt="Predictive Maintenance Overview" /> 
+        </div>
+        <div>
+          <h2 class="main-heading">Project Overview</h2>
+          <p>
+            This project builds a machine learning workflow for <strong>Predictive Maintenance</strong> designed to spot early signs of equipment degradation before an unexpected breakdown occurs.
+          </p>
+          <p>
+            Using multi-sensor operational logs—including temperature, speed, torque, and cumulative wear—I trained and benchmarked supervised learning models such as <strong>XGBoost</strong> and <strong>Random Forest</strong> to flag high-risk machinery and support proactive maintenance scheduling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Used -->
+    <section class="section-card">
+      <h2 class="main-heading">Dataset Used</h2>
+      <p>
+        <a href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data" target="_blank" class="inline-link">
+          Link to NASA CMAPSS Dataset
+        </a>
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h3 class="sub-heading">Dataset Summary</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Sample Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unit / Cycle</td>
+                <td>Equipment ID and operating cycle count</td>
+                <td>Numerical</td>
+                <td>[1 – Max Cycles]</td>
+              </tr>
+              <tr>
+                <td>Operational Settings</td>
+                <td>Operating regime / control settings</td>
+                <td>Numerical</td>
+                <td>[3 Setting Columns]</td>
+              </tr>
+              <tr>
+                <td>Sensor Readings</td>
+                <td>Temperature, pressure, speed, and flow sensors</td>
+                <td>Numerical</td>
+                <td>[Sensor Channels]</td>
+              </tr>
+              <tr>
+                <td>Remaining Useful Life (RUL)</td>
+                <td>Cycles remaining before failure</td>
+                <td>Numerical</td>
+                <td>[0 – RUL Cap]</td>
+              </tr>
+              <tr>
+                <td>Failure Flag</td>
+                <td>0 = Healthy / Safe Window, 1 = Imminent Failure</td>
+                <td>Binary</td>
+                <td>0 or 1</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Dataset Split / Scope:</strong> [e.g., FD001 subset] | <strong>Training Trajectories:</strong> [e.g., 100 units] | <strong>Test Trajectories:</strong> [e.g., 100 units]</p>
+        </div>
+
+        <div>
+          <p>
+            Run-to-failure telemetry records multi-cycle sensor trajectories as equipment progresses from normal operation toward fault conditions.
+          </p>
+          <p>
+            Target labels (failure risk indicator or Remaining Useful Life threshold) were separated from raw operational features before preprocessing to avoid data leakage.
+          </p>
+          <p>
+            Depending on the target formulation, the task can be framed as <strong>imminent failure classification</strong> (predicting whether failure will occur within a maintenance window) or degradation risk estimation.
+          </p>
+          <p>
+            By learning how sensor trends shift across operating cycles, the model helps maintenance teams intervene before costly downtime happens.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipeline from beginning to end -->
+    <section class="section-card">
+      <h2 class="main-heading">Pipeline from beginning to end:</h2>
+
+      <!-- Phase 1 - Data Preprocessing -->
+      <h3 class="sub-heading">Phase 1 - Data Preprocessing</h3>
+      <div class="two-col">
+        <div class="panel">
+          <div class="img-slot">
+            <img src="missing-values-banner.png" alt="Missing Value Treatment" />
+          </div>
+          <h4 class="minor-heading">Missing Value Treatment</h4>
+          <p>
+            Auditing <code>FD001_train_dirty.csv</code> uncovered <strong>10,230 missing or invalid feature cells</strong>—comprising <strong>5,995</strong> blank/NA entries, <strong>1,633</strong> sentinel <code>-999</code> codes, <strong>878</strong> <code>?</code> placeholders, and <strong>1,724</strong> extreme sensor spikes—along with <strong>313 missing labels</strong> in <code>health_status</code>.
+            All invalid markers were standardized to <code>NaN</code> and imputed using the <strong>column median</strong> (fit strictly on training engines to avoid leakage), reducing missing values from 10,230 to <strong>0</strong> while remaining resistant to sensor outliers.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="img-slot">
+            <img src="Outlier-detection.png" alt="Outlier Detection and Treatment" />
+          </div>
+          <h4 class="minor-heading">Outlier Detection &amp; Treatment</h4>
+          <p>
+            Sensor telemetry in <code>FD001_train_dirty.csv</code> contained <strong>1,724 extreme outlier spikes</strong> (ranging between <strong>92 and 141 spikes per sensor column</strong>) alongside <strong>40 sign-flipped readings</strong>—for example, <code>s4 = 1471.52</code> (where &approx;1,400 is expected) and <code>s7 = 562.29</code> (where &approx;554 is expected).
+            Using statistical bounds (such as the <strong>IQR / Interquartile Range</strong> rule), non-physical spikes were isolated, converted to missing (<code>NaN</code>), and imputed rather than deleting rows—preserving full engine run-to-failure trajectories across all <strong>20,631 unique engine-cycle records</strong>.
+          </p>
+          <div class="formula-box">
+            Lower Bound = Q1 &minus; 1.5 &times; IQR<br />
+            Upper Bound = Q3 + 1.5 &times; IQR
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col" style="margin-top: 2rem;">
+        <div class="panel">
+          <div class="img-slot">
+            <img src="feature-engineering-banner.png" alt="Feature Engineering" />
+          </div>
+          <h4 class="minor-heading">Feature Engineering</h4>
+          <p>After dropping <strong>7 constant/low-information sensors</strong> (<code>s1, s5, s6, s10, s16, s18, s19</code>) and keeping <strong>14 active sensors</strong>, past-only temporal features were engineered without using any future rows:</p>
+          <ul>
+            <li><strong>14 Base Sensors:</strong> <code>s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s17, s20, s21</code>.</li>
+            <li><strong>Rolling Mean (<code>_mean10</code>):</strong> Past-only 10-cycle moving average per sensor to smooth short-term noise.</li>
+            <li><strong>Rolling Std (<code>_std10</code>):</strong> Past-only 10-cycle standard deviation per sensor to capture instability.</li>
+            <li><strong>5-Cycle Difference (<code>_diff5</code>):</strong> Change across a 5-cycle window per sensor to track degradation drift.</li>
+            <li><strong>Cycle Count:</strong> Operating <code>cycle</code> index, bringing the feature set to <strong>57 features</strong> (14 + 14&times;3 + 1).</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="img-slot">
+            <img src="train-test-split-banner.png" alt="Train-Test Split and Class Imbalance" />
+          </div>
+          <h4 class="minor-heading">Train-Test Split &amp; Class Imbalance</h4>
+          <p>
+            After removing <strong>247 duplicate records</strong> from the 20,878 raw rows, the <strong>20,631 unique engine-cycle rows</strong> across <strong>100 training engines</strong> were split strictly <strong>by engine</strong> (never randomly by row) so cycles from the same engine never cross boundaries:
+          </p>
+          <ul>
+            <li><strong>Training Split:</strong> <strong>16,561 rows</strong> across <strong>80 engines</strong> (lifetimes ranging from 128 to 362 cycles; mean 206.31).</li>
+            <li><strong>Validation Split:</strong> <strong>4,070 rows</strong> across <strong>20 held-out engines</strong> (IDs: <code>1, 5, 11, 13, 19, 23, 31, 32, 34, 40, 45, 46, 54, 71, 74, 77, 78, 81, 84, 91</code>).</li>
+            <li><strong>Final Test Set:</strong> Evaluated once on the <strong>100 test engines</strong> using each engine's last recorded cycle against official RUL (also compared with a <strong>125-cycle piecewise-linear RUL cap</strong>).</li>
+            <li><strong>Leakage &amp; Imbalance Control:</strong> Scalers and preprocessing steps were fit on training engines only, while 313 missing <code>health_status</code> labels were consolidated across 3 classes (<code>Healthy</code>, <code>Degrading</code>, <code>Critical</code>).</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="img-slot">
+            <img src="feature-scaling-banner.png" alt="Feature Scaling" />
+          </div>
+          <h4 class="minor-heading">Feature Scaling</h4>
+          <p>
+            Because sensor channels and engineered features operate on different numerical scales—such as raw sensor readings (<code>s2</code>–<code>s21</code>), 10-cycle rolling means (<code>_mean10</code>) and standard deviations (<code>_std10</code>), 5-cycle differences (<code>_diff5</code>), and operating <code>cycle</code> counts across all <strong>57 features</strong>—scaling prevents large-magnitude features from dominating distance- or margin-based models (such as SVR and KNN).
+            Following the pipeline's strict anti-leakage rule, scalers are <strong>fit exclusively on the 80 training engines</strong> (16,561 rows) and then applied to the <strong>20 validation engines</strong> (4,070 rows) and the <strong>100 test engines</strong> (scored once on each engine's final cycle).
+          </p>
+          <div class="formula-box">z = (x &minus; &mu;) / &sigma;</div>
+        </div>
+      </div>
+
+      <!-- Phase 2 - Model Development and Training -->
+      <h3 class="sub-heading" style="margin-top: 2.5rem;">Phase 2 - Model Development and Training</h3>
+      <div class="two-col">
+        <div>
+          <div class="img-slot">
+            <img src="xgBoost_image.png" alt="Model Training and Evaluation" />
+          </div>
+          <pre><code># Baseline Model Example
+model_base = XGBClassifier(
+    n_estimators=100,
+    max_depth=3,
+    learning_rate=0.1,
+    random_state=42
+)
+model_base.fit(X_train_scaled, y_train_res)
+y_pred_base = model_base.predict(X_test_scaled)</code></pre>
+        </div>
+
+        <div>
+          <h4 class="minor-heading">ALGORITHM USED</h4>
+          <p>
+            <strong>XGBoost (Extreme Gradient Boosting)</strong> builds an ensemble of decision trees sequentially, where each new tree corrects residual errors from previous trees on the 57 engineered features while regularizing tree complexity to prevent overfitting.
+          </p>
+          <div class="formula-box">
+            Objective = &Sigma; l(y<sub>i</sub>, &hat;y<sub>i</sub>) + &Sigma; &Omega;(f<sub>k</sub>), where &Omega;(f) = &gamma;T + &frac12;&lambda;||w||<sup>2</sup> + &alpha;||w||<sub>1</sub>
+          </div>
+          <ul>
+            <li><strong>Sequential Boosting:</strong> Fits trees iteratively on residuals and cut validation RMSE from 16.532 (default) down to 14.861 cycles after tuning.</li>
+            <li><strong>Learning Rate &amp; Depth:</strong> Controls step shrinkage (<code>learning_rate</code>) and tree complexity (<code>max_depth</code>) across sensor and rolling-window features.</li>
+            <li><strong>L1 / L2 Regularization (<code>reg_alpha</code>, <code>reg_lambda</code>):</strong> Penalizes leaf weights to curb overfitting on noisy telemetry.</li>
+            <li><strong>Row &amp; Feature Subsampling (<code>subsample</code>, <code>colsample_bytree</code>):</strong> Samples subsets of rows and features per tree for stronger generalization.</li>
+          </ul>
+
+          <h4 class="minor-heading" style="margin-top: 1.2rem;">BASELINE MODEL</h4>
+          <p>
+            The untuned baseline XGBoost model (<code>n_estimators=100, max_depth=6, learning_rate=0.3, subsample=1, colsample_bytree=1</code>) evaluated on the 20 held-out validation engines achieved:
+          </p>
+          <ul>
+            <li><strong>Validation RMSE:</strong> 16.532 cycles (CV RMSE: 18.205)</li>
+            <li><strong>Validation MAE &amp; MSE:</strong> MAE = 11.156 cycles | MSE = 273.314</li>
+            <li><strong>R&sup2; &amp; NASA Score:</strong> R&sup2; = 0.843 | NASA Score = 30,590.98 (0.86s single fit)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 3 - Hyperparameter Tuning -->
+      <h3 class="sub-heading" style="margin-top: 2.5rem;">Phase 3 - Hyperparameter Tuning</h3>
+      <div class="two-col">
+        <div>
+          <div class="img-slot">
+            <!-- Add hyperparameter experiment log image here -->
+          </div>
+          <div class="img-slot">
+            <!-- Add parameter impact summary image here -->
+          </div>
+        </div>
+
+        <div>
+          <p>
+            Hyperparameter tuning improved XGBoost across every error and fit metric compared to the untuned Run 1 baseline, cutting validation RMSE by <strong>1.581 cycles</strong> (from <strong>16.5322</strong> down to <strong>14.9511</strong>, a <strong>9.56%</strong> reduction) and lowering the NASA score by <strong>12,364.39</strong> (<strong>40.42%</strong>).
+          </p>
+          <div class="formula-box">
+            Val RMSE Gain = 16.5322 &minus; 14.9511 = 1.5811 cycles (9.56% reduction) &nbsp;|&nbsp; NASA Reduction = 40.42%
+          </div>
+          <h4 class="minor-heading">Some Insights from Tuning</h4>
+          <ul>
+            <li><strong>Best Hyperparameters:</strong> <code>n_estimators=424</code>, <code>max_depth=8</code>, <code>learning_rate=0.02908</code>, <code>subsample=0.6002</code>, <code>colsample_bytree=0.5610</code>, <code>reg_alpha=0.01226</code>, <code>reg_lambda=3.0928</code>.</li>
+            <li><strong>Learning Rate &amp; Tree Count:</strong> Pairing a low learning rate (<code>~0.0291</code>) with <code>424</code> trees and depth <code>8</code> allowed gradual, higher-capacity fitting on sensor degradation patterns.</li>
+            <li><strong>Subsampling &amp; Regularization:</strong> Row subsampling (<code>~0.6002</code>), column subsampling (<code>~0.5610</code>), L1 penalty (<code>~0.0123</code>), and stronger L2 penalty (<code>~3.0928</code>) helped control overfitting.</li>
+            <li><strong>Validation &amp; CV Gains:</strong> Reduced CV RMSE from <strong>18.2047</strong> to <strong>17.0219</strong>, MAE from <strong>11.1562</strong> to <strong>9.9669</strong>, MSE from <strong>273.3138</strong> to <strong>223.5340</strong>, and NASA score from <strong>30,590.98</strong> to <strong>18,226.59</strong>, while raising R&sup2; from <strong>0.8429</strong> to <strong>0.8715</strong> (training time increased from <strong>1.31s</strong> to <strong>260.18s</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 4 - Optimal Parameters and its Result -->
+      <h3 class="sub-heading" style="margin-top: 2.5rem;">Phase 4 - Optimal Parameters and its Result</h3>
+      <div class="two-col">
+        <div>
+          <h4 class="minor-heading">Best Parameters</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+          <th>Run 1 (Default)</th>
+          <th>Best Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>n_estimators</td>
+          <td>Default</td>
+          <td>424</td>
+        </tr>
+        <tr>
+          <td>max_depth</td>
+          <td>Default</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td>learning_rate</td>
+          <td>Default</td>
+          <td>0.02908</td>
+        </tr>
+        <tr>
+          <td>subsample</td>
+          <td>Default</td>
+          <td>0.60021</td>
+        </tr>
+        <tr>
+          <td>colsample_bytree</td>
+          <td>Default</td>
+          <td>0.56104</td>
+        </tr>
+        <tr>
+          <td>reg_alpha</td>
+          <td>Default</td>
+          <td>0.01226</td>
+        </tr>
+        <tr>
+          <td>reg_lambda</td>
+          <td>Default</td>
+          <td>3.09282</td>
+        </tr>
+      </tbody>
+    </table>
+        </div>
+
+        <div>
+          <h4 class="minor-heading">Impact on Results</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+          <th>Run 1 &rarr; Best</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>RMSE</td>
+          <td>16.5322 &rarr; 14.9511</td>
+          <td>Reduced root mean squared error by 1.5811 cycles (9.56%)</td>
+        </tr>
+        <tr>
+          <td>MAE</td>
+          <td>11.1562 &rarr; 9.9669</td>
+          <td>Lowered mean absolute error by 1.1893 cycles (10.66%)</td>
+        </tr>
+        <tr>
+          <td>MSE</td>
+          <td>273.3138 &rarr; 223.5340</td>
+          <td>Cut squared error by 49.7798 (18.21%)</td>
+        </tr>
+        <tr>
+          <td>R&sup2;</td>
+          <td>0.8429 &rarr; 0.8715</td>
+          <td>Increased variance explained by +0.0286</td>
+        </tr>
+        <tr>
+          <td>NASA Score</td>
+          <td>30,590.98 &rarr; 18,226.59</td>
+          <td>Reduced asymmetric RUL penalty by 12,364.39 (40.42%)</td>
+        </tr>
+        <tr>
+          <td>CV RMSE</td>
+          <td>18.2047 &rarr; 17.0219</td>
+          <td>Improved cross-validation error by 1.1828 cycles (6.50%)</td>
+        </tr>
+        <tr>
+          <td>Training Time</td>
+          <td>1.31s &rarr; 260.18s</td>
+          <td>Higher compute cost for 424 boosted trees and tuning search</td>
+        </tr>
+      </tbody>
+    </table>
+        </div>
+      </div>
+
+      <!-- Phase 5 - Feature Importance Analysis and Interpretation -->
+      <h3 class="sub-heading" style="margin-top: 2.5rem;">Phase 5 - Feature Importance Analysis and Interpretation</h3>
+      <div class="two-col">
+        <div>
+          <p><strong>Top features ranked by model importance:</strong></p>
+          <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Feature</th>
+          <th>Importance</th>
+          <th>Physical / Domain Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>[e.g., s11_mean10 / s4_mean10]</td>
+          <td>[0.XX]</td>
+          <td>10-cycle rolling average capturing sustained sensor drift near failure</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>[e.g., s4 / s7 / s11]</td>
+          <td>[0.XX]</td>
+          <td>Core turbofan sensor reflecting progressive thermal or pressure stress</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>[e.g., s4_diff5 / s11_diff5]</td>
+          <td>[0.XX]</td>
+          <td>5-cycle sensor difference highlighting recent degradation acceleration</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>[e.g., s11_std10 / s4_std10]</td>
+          <td>[0.XX]</td>
+          <td>10-cycle rolling standard deviation capturing operating volatility</td>
+        </tr>
+      </tbody>
+    </table>
+        </div>
+
+        <div>
+          <ul>
+            <li><strong>Temporal &amp; Rolling Signals:</strong> Past-only 10-cycle rolling statistics (<code>_mean10</code>, <code>_std10</code>) and 5-cycle differences (<code>_diff5</code>) help separate gradual engine wear from single-cycle noise across the 14 active sensors (<code>s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s17, s20, s21</code>).</li>
+            <li><strong>Feature Subsampling &amp; Regularization:</strong> Using <code>colsample_bytree = 0.56104</code> and <code>max_depth = 8</code> with L1/L2 penalties prevents a single sensor from dominating splits while letting complementary degradation cues contribute.</li>
+            <li><strong>Maintenance Diagnostics:</strong> Ranking top contributing features gives engineers clear visibility into which sensor trends are driving lower RUL estimates.</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONS -->
+    <section class="section-card">
+  <h2 class="main-heading">CONCLUSIONS</h2>
+  <div class="two-col">
+    <div class="img-slot">
+      <img src="compare_training_time.png" alt="Conclusions and Future Work" />
+    </div>
+    <div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-value">14.9511</span>
+          <span class="metric-label">Best Val RMSE (cycles)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">0.8715</span>
+          <span class="metric-label">Validation R&sup2;</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">18,226.59</span>
+          <span class="metric-label">Best NASA Score</span>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Model Performance:</strong> Tuned XGBoost improved validation RMSE from <strong>16.5322</strong> to <strong>14.9511</strong> cycles (<strong>9.56%</strong> reduction), MAE from <strong>11.1562</strong> to <strong>9.9669</strong> cycles, R&sup2; from <strong>0.8429</strong> to <strong>0.8715</strong>, and NASA Score from <strong>30,590.98</strong> to <strong>18,226.59</strong> (<strong>40.42%</strong> lower).</li>
+        <li><strong>Tuning Trade-Off:</strong> Pairing <code>learning_rate = 0.02908</code>, <code>max_depth = 8</code>, <code>n_estimators = 424</code>, subsampling (<code>0.60021</code> rows, <code>0.56104</code> columns), and regularization (<code>reg_alpha = 0.01226</code>, <code>reg_lambda = 3.09282</code>) yielded stronger accuracy at a higher training cost (<strong>260.18s</strong> vs. <strong>1.31s</strong> baseline).</li>
+        <li><strong>Leakage-Free Pipeline:</strong> Cleaning 10,230 missing/invalid feature cells, dropping 7 constant/zero-variance sensors, engineering 57 past-only features, and splitting strictly by engine kept validation reliable.</li>
+        <li><strong>Future Work:</strong> Evaluate on the final test engines, inspect feature importance/SHAP values directly, and tune alert thresholds to minimize late RUL predictions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+    <div class="bottom-action">
+      <a href="projects.html" class="btn-primary">Return to Projects</a>
+    </div>
+  </main>
+
+</body>
+</html>
